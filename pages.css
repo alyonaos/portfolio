@@ -1,0 +1,233 @@
+/* Shared page layouts. Loaded after the existing site and product visuals. */
+html { scroll-padding-top: 140px; }
+body { min-height: 100svh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; min-width: 0; }
+body > .site-footer { flex-shrink: 0; }
+
+/* The same identity and navigation on every page. */
+.site-header { position: sticky; top: 0; z-index: 50; }
+.header-inner { min-height: 116px; gap: 26px; }
+.site-identity { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; flex: 0 1 auto; min-width: 0; line-height: 1.35; }
+.site-identity strong { display: block; font-size: 22px; font-weight: 600; letter-spacing: -.045em; color: var(--ink); }
+.identity-role { display: block; font-size: 14px; line-height: 1.4; color: #55555f; }
+.identity-location { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.identity-location time { font-variant-numeric: tabular-nums; }
+.desktop-nav { align-items: center; gap: 28px; margin-right: 14px; }
+.desktop-nav a { position: relative; white-space: nowrap; font-size: 14px; font-weight: 500; color: var(--muted); }
+.desktop-nav a[aria-current="page"], .mobile-nav a[aria-current="page"] { color: var(--accent); }
+.desktop-nav a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 5px; height: 1px; background: currentColor; }
+.header-actions { flex-shrink: 0; }
+.mobile-nav { max-height: calc(100svh - 96px); overflow-y: auto; }
+
+/* Page introductions and a quiet ending that points to the next page. */
+.page-intro { padding-top: 64px; padding-bottom: 40px; }
+.page-title { max-width: 1050px; font-size: clamp(56px, 5.5vw, 76px); font-weight: 550; line-height: 1.06; letter-spacing: -.065em; color: var(--ink); text-wrap: balance; }
+.page-lead { max-width: 820px; font-size: clamp(18px, 1.55vw, 20px); line-height: 1.65; letter-spacing: -.02em; color: #55555f; margin-top: 23px; }
+.page-intro > .section-label { margin-bottom: 28px; }
+.page-next { display: flex; align-items: center; justify-content: space-between; gap: 28px; border-top: 1px solid var(--line); margin-top: 112px; padding-block: 36px 72px; }
+.page-next p { max-width: 620px; color: #55555f; font-size: 18px; line-height: 1.65; }
+.page-next .button { flex-shrink: 0; }
+.page-end-link { display: inline-flex; align-items: center; gap: 15px; padding-block: 14px; margin-top: 35px; color: var(--accent); font-size: 14px; font-weight: 500; }
+.page-end-link:hover { color: #5528c4; }
+
+/* Recommendations rotate without moving the content beneath them. */
+.about-quote { padding-top: 0; padding-bottom: 43px; }
+.about-quote .quote-heading { display: block; max-width: 1120px; min-height: 3.6em; margin: 0; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.2; font-weight: 500; letter-spacing: -.045em; color: var(--ink); overflow-wrap: normal; word-break: normal; }
+.quote-heading #rotating-word, .quote-heading .rotating-slot, .quote-heading .accent { color: inherit; }
+.quote-heading .rotating-slot { display: inline; min-height: 0; white-space: normal; }
+.quote-heading .type-cursor { display: inline; color: var(--accent); margin-left: 2px; }
+.quote-attribution { min-height: 80px; margin-top: 17px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.quote-attribution strong, .quote-attribution .quote-author { display: block; font-size: 16px; font-weight: 550; color: var(--ink); line-height: 1.5; }
+.quote-attribution span, .quote-attribution small, .quote-attribution p { display: block; margin-top: 3px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.quote-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+.quote-toolbar button { appearance: none; min-height: 42px; min-width: 42px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 50px; background: transparent; color: var(--ink); font-size: 13px; line-height: 1.4; }
+.quote-toolbar button:hover { color: var(--accent); border-color: #c6b7e6; background: #f1ecfa; }
+.quote-toolbar #quote-pause { padding-inline: 17px; }
+.quote-toolbar > span, .quote-toolbar output { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; padding-inline: 4px; }
+.about-quote.is-paused .type-cursor, .about-quote[data-paused="true"] .type-cursor { animation: none; opacity: .5; }
+.quote-accessible { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.about-grid .about-aside { display: block; }
+
+.life-travel { grid-area: 1 / 9 / 13 / 13; }
+.life-ski { grid-area: 1 / 1 / 8 / 5; }
+.life-cats { grid-area: 1 / 5 / 5 / 9; }
+.life-cinema { grid-area: 5 / 5 / 8 / 9; }
+.life-painting { grid-area: 8 / 1 / 13 / 5; }
+.life-workout { grid-area: 8 / 5 / 13 / 9; }
+.life-travel img { object-position: 50% 70%; }
+.life-ski img { object-position: 39% 60%; }
+.life-cats img { object-position: 50% 53%; }
+.life-cinema img { object-position: 50% 49%; }
+.life-painting img { object-position: 50% 58%; }
+.life-workout img { object-position: 44% 60%; }
+
+/* Selected work opens into its own case page. */
+.work-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 28px; }
+.work-card { display: block; min-width: 0; color: var(--ink); }
+.work-card-content { padding-top: 22px; }
+.work-card-meta { display: block; color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 10px; }
+.work-card-title, .work-card h2, .work-card h3 { color: var(--ink); font-size: clamp(27px, 2.5vw, 32px); font-weight: 550; line-height: 1.22; letter-spacing: -.045em; transition: color .2s; }
+.work-card:hover .work-card-title, .work-card:hover h2, .work-card:hover h3 { color: var(--accent); }
+.work-card-summary, .work-card-content > p:not(.work-card-meta) { color: #55555f; font-size: 17px; line-height: 1.75; margin-top: 12px; }
+.case-link, .case-link-text, .case-linktext { display: inline-flex; align-items: center; gap: 14px; color: var(--accent); font-size: 14px; font-weight: 500; line-height: 1.6; margin-top: 18px; }
+
+/* Case studies stay readable while keeping the product imagery generous. */
+.case-intro { padding-top: 64px; padding-bottom: 38px; }
+.case-intro > .case-back { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; font-size: 14px; color: var(--muted); }
+.case-intro > .case-back:hover { color: var(--accent); }
+.case-intro > .mini-label { margin-block: 20px 15px; }
+.case-intro .page-title { max-width: 1030px; }
+.case-intro .page-lead { max-width: 900px; }
+.case-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px 40px; margin: 34px 0 0; padding: 25px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.case-facts > div { min-width: 0; }
+.case-facts dt { font-size: 12px; line-height: 1.5; font-weight: 500; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+.case-facts dd { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.65; }
+.case-gallery { margin: 0; min-width: 0; }
+.case-gallery img { width: 100%; height: auto; display: block; border: 1px solid #e6e3eb; }
+.case-gallery figcaption, .case-gallery-caption { max-width: 900px; margin-top: 14px; font-size: 14px; color: var(--muted); line-height: 1.7; }
+.case-gallery figcaption a, .case-gallery-caption a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.case-image-note { font-size: 14px; line-height: 1.7; color: var(--muted); margin-top: 14px; }
+.qima-onboarding-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.qima-onboarding-grid figure { min-width: 0; margin: 0; }
+.qima-onboarding-grid .qima-panel > img { display: block; width: 561.6%; height: 100%; max-width: none; }
+.qima-onboarding-grid figcaption { color: var(--muted); font-size: 14px; line-height: 1.5; margin-top: 10px; }
+.case-gallery + .case-gallery { margin-top: 35px; }
+
+/* The invitation is copy; email, LinkedIn and CV remain the contact actions. */
+.contact-section:has(.contact-title) { padding-top: 64px; padding-bottom: 94px; }
+.contact-title { color: var(--ink); font-size: clamp(45px, 5.7vw, 78px); font-weight: 500; line-height: 1.02; letter-spacing: -.07em; }
+.contact-grid .contact-invitation, .contact-invitation p { max-width: 560px; color: var(--ink); font-size: clamp(26px, 2.4vw, 32px); font-weight: 450; line-height: 1.45; letter-spacing: -.035em; margin: 0 0 32px; }
+.contact-invitation p:last-child { margin-bottom: 0; }
+.contact-invitation + .contact-links { margin-top: 30px; }
+
+@media (max-width: 1080px) {
+  .desktop-nav { gap: 21px; margin-right: 8px; }
+  .header-inner { gap: 19px; }
+  .site-identity strong { font-size: 21px; }
+  .identity-role { font-size: 13px; }
+  .identity-location { font-size: 12px; }
+  .work-card-grid { gap: 45px 25px; }
+}
+
+@media (max-width: 850px) {
+  html { scroll-padding-top: 118px; }
+  .header-inner { min-height: 98px; gap: 17px; }
+  .site-identity strong { font-size: 20px; }
+  .identity-role { font-size: 13px; }
+  .identity-location { font-size: 12px; }
+  .desktop-nav { display: none; }
+  .menu-toggle { display: flex; }
+  .header-actions { gap: 8px; }
+  .page-intro, .case-intro { padding-top: 48px; padding-bottom: 32px; }
+  .page-title { font-size: clamp(48px, 7.4vw, 63px); }
+  .page-lead { font-size: 18px; margin-top: 21px; }
+  .about-quote { padding-top: 0; padding-bottom: 36px; }
+  .about-quote .quote-heading { min-height: 3.6em; font-size: clamp(32px, 4.9vw, 42px); }
+  .about-grid { grid-template-columns: 1fr; gap: 25px; }
+  .about-grid .about-aside { display: block; padding: 0 0 8px; }
+  .about-aside > p { font-size: 30px; margin: 17px 0 20px; }
+  .life-travel { grid-area: 1 / 2 / 4 / 3; }
+  .life-ski { grid-area: 1 / 1 / 2 / 2; }
+  .life-cats { grid-area: 2 / 1 / 3 / 2; }
+  .life-cinema { grid-area: 3 / 1 / 4 / 2; }
+  .life-painting { grid-area: 4 / 1 / 5 / 2; }
+  .life-workout { grid-area: 4 / 2 / 5 / 3; }
+  .life-painting img { object-position: 50% 60%; }
+  .work-card-title, .work-card h2, .work-card h3 { font-size: 27px; }
+  .work-card-summary, .work-card-content > p:not(.work-card-meta) { font-size: 16px; }
+  .case-facts { gap: 22px; }
+  .case-facts dd { font-size: 15px; }
+  .qima-onboarding-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .contact-grid { gap: 35px; }
+  .contact-title { font-size: 50px; }
+  .contact-grid .contact-invitation, .contact-invitation p { font-size: 27px; }
+  .page-next { margin-top: 84px; padding-bottom: 55px; }
+}
+
+@media (max-width: 600px) {
+  .header-inner { min-height: 96px; gap: 10px; }
+  .site-identity { gap: 2px; }
+  .site-identity strong { font-size: 18px; }
+  .identity-role { font-size: 12px; }
+  .identity-location { font-size: 12px; gap: 5px; }
+  .header-actions { gap: 6px; }
+  .header-actions .icon-link { width: 35px; height: 35px; }
+  .header-actions .icon-link svg { width: 18px; height: 18px; }
+  .mobile-nav { padding: 15px 20px 23px; }
+  .mobile-nav a { font-size: 24px; }
+  .page-intro, .case-intro { padding-top: 38px; padding-bottom: 28px; }
+  .page-intro > .section-label { margin-bottom: 21px; }
+  .page-title { font-size: clamp(42px, 10.5vw, 56px); line-height: 1.09; letter-spacing: -.055em; }
+  .page-lead { font-size: 18px; line-height: 1.65; margin-top: 19px; }
+  .about-quote { padding-top: 0; padding-bottom: 31px; }
+  .about-quote .quote-heading { min-height: 7.2em; font-size: 30px; line-height: 1.2; letter-spacing: -.04em; }
+  .quote-attribution { min-height: 69px; margin-top: 16px; }
+  .quote-attribution strong, .quote-attribution .quote-author { font-size: 16px; }
+  .quote-attribution span, .quote-attribution small, .quote-attribution p { font-size: 13px; }
+  .quote-toolbar { margin-top: 13px; }
+  .quote-toolbar button { min-height: 44px; min-width: 44px; }
+  .about-grid { gap: 23px; }
+  .about-aside > p { font-size: 29px; margin-block: 15px 18px; }
+  .work-card-grid { grid-template-columns: 1fr; gap: 39px; }
+  .work-card-content { padding-top: 19px; }
+  .work-card-meta { font-size: 13px; margin-bottom: 8px; }
+  .work-card-title, .work-card h2, .work-card h3 { font-size: 29px; }
+  .work-card-summary, .work-card-content > p:not(.work-card-meta) { font-size: 16px; line-height: 1.75; margin-top: 10px; }
+  .case-link, .case-link-text, .case-linktext { font-size: 14px; margin-top: 14px; }
+  .case-facts { grid-template-columns: 1fr; gap: 21px; margin-top: 26px; padding-block: 22px; }
+  .case-facts dt { font-size: 11px; margin-bottom: 5px; }
+  .case-facts dd { font-size: 16px; }
+  .case-gallery figcaption, .case-gallery-caption { font-size: 13px; margin-top: 12px; }
+  .case-gallery + .case-gallery { margin-top: 27px; }
+  .qima-onboarding-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  .page-next { flex-direction: column; align-items: flex-start; gap: 22px; margin-top: 66px; padding-block: 29px 48px; }
+  .page-next p { font-size: 17px; }
+  .page-end-link { margin-top: 25px; }
+  .contact-section:has(.contact-title) { padding-top: 38px; padding-bottom: 60px; }
+  .contact-title { font-size: clamp(45px, 12.5vw, 65px); }
+  .contact-grid .contact-invitation, .contact-invitation p { font-size: 27px; margin-bottom: 26px; }
+}
+
+@media (max-width: 520px) {
+  .life-travel { grid-area: 1 / 2 / 2 / 3; }
+  .life-ski { grid-area: 1 / 1 / 2 / 2; }
+  .life-cats { grid-area: 2 / 1 / 3 / 2; }
+  .life-cinema { grid-area: 2 / 2 / 3 / 3; }
+  .life-painting { grid-area: 3 / 1 / 4 / 2; }
+  .life-workout { grid-area: 3 / 2 / 4 / 3; }
+  .life-travel img { object-position: 50% 66%; }
+  .life-ski img { object-position: 35% 57%; }
+  .life-cinema img { object-position: 50% 45%; }
+  .life-painting img { object-position: 50% 52%; }
+  .life-workout img { object-position: 42% 56%; }
+}
+
+@media (max-width: 360px) {
+  .header-inner { gap: 7px; }
+  .header-actions { gap: 4px; }
+  .header-actions .icon-link { width: 31px; height: 31px; }
+  .header-actions .icon-link svg { width: 17px; height: 17px; }
+  .site-identity strong { font-size: 18px; }
+  .identity-role, .identity-location { font-size: 11px; }
+  .about-quote .quote-heading { min-height: 8.4em; }
+  .qima-onboarding-grid { grid-template-columns: minmax(0, 1fr); }
+  .qima-onboarding-grid figure { width: min(100%, 250px); margin-inline: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quote-heading .type-cursor { animation: none; opacity: .6; }
+  .work-card-title, .work-card h2, .work-card h3 { transition: none; }
+}
+
+@media print {
+  body { display: block; min-height: 0; }
+  .page-intro, .case-intro, .about-quote { padding-top: 20px; }
+  .page-title { font-size: 32pt; }
+  .about-quote .quote-heading { min-height: 0; font-size: 22pt; }
+  .quote-toolbar, .page-next { display: none; }
+  .work-card-grid { gap: 25px; }
+}
+
+/* Keep source crops independent of generic gallery image rules. */
+.case-gallery .qima-home-crop > img { height:133.772652389%; border:0; }
+.product-cover--ig .ig-screen { align-self:flex-end; border-radius:28px 28px 0 0; }

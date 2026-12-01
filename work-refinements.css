@@ -1,0 +1,40 @@
+/* Work-page spacing and a readable six-group expertise overview. */
+.work-page .page-intro { padding-top: 48px; padding-bottom: 28px; }
+.work-page .section-space { padding-top: 64px; }
+.work-page .section-label { margin-bottom: 28px; }
+.work-page .section-heading { margin-bottom: 28px; }
+
+.work-page .expertise-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.work-page .expertise-group { min-width: 0; border-top: 0; padding-top: 20px; }
+.work-page .expertise-group h3 { margin-bottom: 16px; color: #242429; font-size: 24px; font-weight: 500; line-height: 1.3; letter-spacing: -.04em; }
+.work-page .expertise-group ul { margin: 0; padding: 0; list-style: none; }
+.work-page .expertise-group li { color: #242429; font-size: 16px; font-weight: 400; line-height: 1.6; }
+.work-page .expertise-group li + li { margin-top: 8px; }
+.work-page .expertise-group li::before { background: #65656e; }
+.work-page .expertise-tools-group ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.work-page .expertise-tools-group li { min-width: 0; overflow-wrap: break-word; }
+.work-page .expertise-tools-group li + li { margin-top: 0; }
+.work-page .experience-list { border-top: 0; }
+.work-page .experience-item { grid-template-columns: 185px minmax(0, 1fr); border: 0; }
+.work-page .experience-item + .experience-item { border-top: 1px solid var(--line); }
+
+.work-page .experience-context { display: block; max-width: 720px; margin-top: 5px; color: #55555f; font-size: 14px; font-weight: 400; line-height: 1.65; }
+.work-page .approach-grid article { display: block; border-top: 0; }
+.work-page .approach-grid h3 { margin-top: 0; }
+.work-page .approach-grid p { margin-top: 12px; }
+
+@media (max-width: 999px) {
+  .work-page .experience-item { grid-template-columns: 135px minmax(0, 1fr); }
+  .work-page .expertise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .work-page .expertise-group h3 { font-size: 23px; }
+}
+
+@media (max-width: 600px) {
+  .work-page .experience-item { grid-template-columns: minmax(0, 1fr); }
+  .work-page .section-space { padding-top: 48px; }
+  .work-page .expertise-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .work-page .expertise-group h3 { font-size: 24px; }
+}
+
+.work-page .page-next { margin-top: 64px; padding-block: 28px 48px; }
+@media (max-width: 600px) { .work-page .page-next { margin-top: 48px; } }

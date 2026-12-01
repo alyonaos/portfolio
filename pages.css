@@ -93,7 +93,6 @@ body > .site-footer { flex-shrink: 0; }
 .qima-onboarding-grid figcaption { color: var(--muted); font-size: 14px; line-height: 1.5; margin-top: 10px; }
 .case-gallery + .case-gallery { margin-top: 35px; }
 
-/* The invitation is copy; email, LinkedIn and CV remain the contact actions. */
 .contact-section:has(.contact-title) { padding-top: 64px; padding-bottom: 94px; }
 .contact-title { color: var(--ink); font-size: clamp(45px, 5.7vw, 78px); font-weight: 500; line-height: 1.02; letter-spacing: -.07em; }
 .contact-grid .contact-invitation, .contact-invitation p { max-width: 560px; color: var(--ink); font-size: clamp(26px, 2.4vw, 32px); font-weight: 450; line-height: 1.45; letter-spacing: -.035em; margin: 0 0 32px; }

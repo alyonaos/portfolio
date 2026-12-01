@@ -7,13 +7,14 @@ window.PORTFOLIO = {
       "company": "HealthPlanOne",
       "role": "Product Owner",
       "period": "May 2025 – Sep 2026",
-      "summary": "Product strategy, roadmap and MVP delivery for ClearMatch, a web and mobile Medicare platform."
+      "summary": "Owned the strategy, roadmap and MVP delivery for HealthPlanOne’s web and mobile Medicare platform.",
+      "context": "Client project"
     },
     {
       "company": "IG Group",
       "role": "Product Owner — IG Invest",
       "period": "Sep 2023 – May 2025",
-      "summary": "Discovery, prioritisation and launch of the retail investing experience."
+      "summary": "Owned IG Invest’s investing journeys from discovery to public launch in 14 months, coordinating delivery with 15 people across two teams."
     },
     {
       "company": "Twill Health",

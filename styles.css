@@ -169,12 +169,12 @@ button { color: inherit; }
 .contact-grid h2 { font-size: clamp(45px,5.7vw,78px); font-weight: 500; line-height: 1.02; letter-spacing: -.07em; }
 .contact-grid > div > p { font-size: 15px; line-height: 1.75; color: #55555f; max-width: 380px; margin-top: 24px; }
 .contact-links { border-top: 1px solid var(--line); }
-.contact-links > a { display: grid; grid-template-columns: 25px minmax(0,1fr) 20px; align-items: center; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--line); transition: color .2s; }
-.contact-links > a:hover { color: var(--accent); }
-.contact-link-number { font-size: 10px; color: #707079; }
+.contact-link { display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; gap: 18px; padding: 22px 0; transition: color .2s; }
+.contact-link:hover { color: var(--accent); }
+.contact-links > .contact-link { border-bottom: 1px solid var(--line); }
 .contact-links strong { display: block; font-size: 20px; font-weight: 500; line-height: 1.4; letter-spacing: -.04em; }
 .contact-links small { display: block; color: #65656e; font-size: 12px; line-height: 1.6; margin-top: 3px; overflow-wrap: anywhere; }
-.contact-links > a > span:last-child { font-size: 22px; color: var(--accent); }
+.contact-link > span:last-child { font-size: 22px; color: var(--accent); }
 .site-footer { border-top: 1px solid var(--line); padding-block: 27px; display: flex; align-items: center; gap: 40px; justify-content: space-between; }
 .site-footer > span, .back-to-top { font-size: 10px; color: #707079; line-height: 1.5; }
 .site-footer .wordmark { font-size: 19px; }
@@ -258,7 +258,7 @@ button { color: inherit; }
   .contact-grid { gap: 38px; }
   .contact-grid h2 { font-size: 48px; }
   .contact-grid > div > p { font-size: 14px; }
-  .contact-links > a { gap: 11px; padding-block: 19px; }
+  .contact-link { gap: 11px; padding-block: 19px; }
   .contact-links strong { font-size: 18px; }
   .contact-links small { font-size: 11px; }
   .contact-section { padding-bottom: 70px; }
@@ -336,7 +336,7 @@ button { color: inherit; }
   .contact-grid { grid-template-columns: 1fr; gap: 35px; }
   .contact-grid h2 { font-size: clamp(44px,12.5vw,65px); }
   .contact-grid > div > p { font-size: 14px; max-width: 360px; line-height: 1.85; margin-top: 22px; }
-  .contact-links > a { padding-block: 20px; grid-template-columns: 23px minmax(0,1fr) 20px; gap: 17px; }
+  .contact-link { padding-block: 20px; gap: 11px; }
   .contact-links strong { font-size: 20px; }
   .contact-links small { font-size: 11px; }
   .contact-section { padding-bottom: 55px; }
@@ -438,8 +438,8 @@ body { font-size: var(--body-size); }
 
 /* Off the clock stays personal and editorial. */
 .contact-grid > div > p { font-size: var(--body-size); color: #55555f; }
-.contact-link-number, .contact-links small, .site-footer > span, .back-to-top { font-size: 12px; color: var(--muted); }
-.copy-email { appearance: none; background: transparent; border: 0; border-bottom: 1px solid #d0cdd6; border-radius: 0; padding: 8px 0 5px; margin-top: 16px; min-height: 44px; text-align: left; color: var(--ink); }
+.contact-links small, .site-footer > span, .back-to-top { font-size: 12px; color: var(--muted); }
+.copy-email { appearance: none; gap: 8px; background: transparent; border: 0; border-bottom: 1px solid #d0cdd6; border-radius: 0; padding: 8px 0 5px; margin-top: 8px; min-height: 44px; text-align: left; color: var(--ink); }
 .copy-email:hover { color: var(--accent); }
 .copy-status:not(.sr-only) { display: block; min-height: 1.6em; margin-top: 7px; font-size: 12px; color: var(--muted); }
 
@@ -515,7 +515,7 @@ body { font-size: var(--body-size); }
   .recommendations-more > summary { font-size: 13px; padding-inline: 20px; }
   .recommendations-more > .testimonial-cards { margin-top: 23px; }
   .contact-grid > div > p { font-size: 16px; }
-  .contact-links small, .contact-link-number, .site-footer > span, .back-to-top { font-size: 12px; }
+  .contact-links small, .site-footer > span, .back-to-top { font-size: 12px; }
   .copy-email { font-size: 13px; }
 }
 @media (max-width: 360px) {

@@ -18,7 +18,11 @@
 .work-page .experience-item { grid-template-columns: 185px minmax(0, 1fr); border: 0; }
 .work-page .experience-item + .experience-item { border-top: 1px solid var(--line); }
 
-.work-page .experience-context { display: block; max-width: 720px; margin-top: 5px; color: #55555f; font-size: 14px; font-weight: 400; line-height: 1.65; }
+.work-page .experience-content { min-width: 0; }
+.work-page .experience-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; }
+.work-page .experience-heading h3 { min-width: 0; max-width: 100%; overflow-wrap: break-word; }
+.work-page .experience-context { display: inline-block; max-width: 100%; margin: 0; color: #55555f; font-size: 14px; font-weight: 400; line-height: 1.65; white-space: nowrap; }
+.work-page .experience-cv-cta { max-width: 100%; gap: 12px; white-space: normal; text-align: left; }
 .work-page .approach-grid article { display: block; border-top: 0; }
 .work-page .approach-grid h3 { margin-top: 0; }
 .work-page .approach-grid p { margin-top: 12px; }

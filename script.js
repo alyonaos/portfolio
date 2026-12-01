@@ -18,7 +18,7 @@
     experienceList.innerHTML = (data.experience || []).map((item) => `
       <article class="experience-item">
         <div class="experience-period">${escape(item.period)}</div>
-        <div class="experience-content"><h3>${escape(item.company)}</h3><span class="experience-role">${escape(item.role)}</span>${item.context ? `<span class="experience-context">${escape(item.context)}</span>` : ''}<p>${escape(item.summary)}</p></div>
+        <div class="experience-content"><div class="experience-heading"><h3>${escape(item.company)}</h3>${item.context ? `<span class="experience-context">${escape(item.context)}</span>` : ''}</div><span class="experience-role">${escape(item.role)}</span><p>${escape(item.summary)}</p></div>
       </article>`).join('');
   }
 

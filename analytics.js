@@ -127,17 +127,9 @@
       }
     }
   }
-  function configureAndFlush() {
+  function flushEvents() {
     if (!isAllowed() || !tagReady) return;
     gtag('consent', 'update', grantedConsent);
-    if (!configured) {
-      gtag('config', MEASUREMENT_ID, {
-        ...commonParams(), ...landingCampaign(), send_page_view: false,
-        allow_google_signals: false, allow_ad_personalization_signals: false,
-        cookie_domain: 'none', cookie_path: BASE_PATH, cookie_flags: 'SameSite=Lax;Secure'
-      });
-      configured = true;
-    }
     gtag('set', 'viewport_band', viewportBand());
     if (!pageViewed) {
       gtag('event', 'page_view', { ...commonParams(), send_to: MEASUREMENT_ID });
@@ -154,7 +146,7 @@
     if (choice !== 'granted' || active) return;
     active = true;
     window[`ga-disable-${MEASUREMENT_ID}`] = false;
-    if (tagReady) configureAndFlush();
+    if (tagReady) flushEvents();
     else {
       ensureTagQueue();
       gtag('consent', 'default', deniedConsent);
@@ -162,9 +154,18 @@
       gtag('set', 'allow_ad_personalization_signals', false);
       gtag('set', 'ads_data_redaction', true);
       gtag('set', 'url_passthrough', false);
-      gtag('set', commonParams());
+      const campaign = landingCampaign();
+      gtag('set', { ...commonParams(), ...campaign, send_page_view: false });
       gtag('consent', 'update', grantedConsent);
       gtag('js', new Date());
+      if (!configured) {
+        gtag('config', MEASUREMENT_ID, {
+          ...commonParams(), ...campaign, send_page_view: false,
+          allow_google_signals: false, allow_ad_personalization_signals: false,
+          cookie_domain: 'none', cookie_path: BASE_PATH, cookie_flags: 'SameSite=Lax;Secure'
+        });
+        configured = true;
+      }
       const current = ++generation;
       const script = document.createElement('script');
       script.id = 'portfolio-google-analytics';
@@ -175,7 +176,7 @@
         if (current !== generation || !isAllowed()) return;
         tagReady = true;
         loader = null;
-        configureAndFlush();
+        flushEvents();
       };
       script.onerror = () => {
         if (current !== generation) return;

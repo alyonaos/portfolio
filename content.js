@@ -102,10 +102,6 @@ window.PORTFOLIO = {
     "Russian — native",
     "Polish — B1"
   ],
-  "contact": {
-    "emailSubject": "Let’s talk",
-    "emailBody": "Hi Alyona,\n\nI’d love to connect about [topic].\n\nHere’s a little context: [...]\n\n"
-  },
   "recommendations": [
     {
       "name": "Marcus Bowyer",

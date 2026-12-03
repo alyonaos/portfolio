@@ -3,9 +3,7 @@
 .product-cover,
 .product-cover *,
 .product-cover *::before,
-.product-cover *::after,
-.qima-onboarding-strip,
-.qima-onboarding-strip * {
+.product-cover *::after {
   box-sizing: border-box;
 }
 
@@ -161,24 +159,6 @@
 }
 
 .qima-panel--1 { --qima-panel-offset: 0%; }
-.qima-panel--2 { --qima-panel-offset: -122.133333333%; }
-.qima-panel--3 { --qima-panel-offset: -238.133333333%; }
-.qima-panel--4 { --qima-panel-offset: -349.866666667%; }
-.qima-panel--5 { --qima-panel-offset: -461.6%; }
-
-.qima-onboarding-strip {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(180px, 1fr));
-  gap: 20px;
-  overflow-x: auto;
-  padding: 10px 2px 18px;
-  scroll-snap-type: x proximity;
-}
-
-.qima-onboarding-strip > .qima-panel {
-  scroll-snap-align: start;
-  filter: drop-shadow(0 5px 10px #24242913);
-}
 
 /* Source: 750 × 1624; show x0, y410, w750, h1214 below the greeting. */
 

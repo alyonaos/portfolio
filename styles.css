@@ -154,14 +154,6 @@ button { color: inherit; }
 .author-meta { min-width: 0; }
 .author-meta strong { display: block; font-size: 13px; line-height: 1.5; font-weight: 550; }
 .author-meta span, .author-meta p, .author-meta small { display: block; font-size: 11px; line-height: 1.6; color: #65656e; margin-top: 2px; }
-.testimonial-controls { display: flex; align-items: center; justify-content: end; gap: 10px; grid-column: 1 / -1; }
-.testimonial-controls > span { margin-right: auto; color: var(--muted); font-size: 12px; line-height: 1.6; font-variant-numeric: tabular-nums; }
-.testimonial-controls button { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 50%; background: transparent; }
-.testimonial-controls button:hover { background: var(--white); }
-.testimonial-controls button:disabled { opacity: .3; cursor: default; }
-.testimonial-pagination { display: flex; align-items: center; gap: 8px; margin-right: auto; }
-.testimonial-pagination button { width: 7px; height: 7px; border: 0; background: var(--line); padding: 0; }
-.testimonial-pagination button[aria-current="true"] { background: var(--accent); }
 
 /* Contact and close */
 .contact-section { padding-bottom: 103px; }
@@ -434,7 +426,6 @@ body { font-size: var(--body-size); }
 .recommendations-source-link { grid-column: 1 / -1; justify-self: start; margin-top: 3px; }
 .recommendation-source h3 { color: var(--ink); }
 .recommendation-source p { font-size: var(--body-size); }
-.testimonial-controls > span { font-size: 13px; }
 
 /* Off the clock stays personal and editorial. */
 .contact-grid > div > p { font-size: var(--body-size); color: #55555f; }

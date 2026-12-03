@@ -28,8 +28,6 @@
     expertiseList.innerHTML = groups.map((group) => `<article class="expertise-group${group.variant === 'tools' ? ' expertise-tools-group' : ''}"><h3>${escape(group.title)}</h3><ul>${group.items.map((item) => `<li>${escape(item)}</li>`).join('')}</ul></article>`).join('');
   }
   const email = data.person?.email || 'oskerkoa@gmail.com';
-  const emailLink = `mailto:${email}?subject=${encodeURIComponent(data.contact?.emailSubject || 'Let’s talk')}&body=${encodeURIComponent(data.contact?.emailBody || '')}`;
-  document.querySelectorAll('[data-email]').forEach((link) => { link.href = emailLink; });
   document.getElementById('copy-email')?.addEventListener('click', async () => {
     const status = document.getElementById('copy-status');
     try {
@@ -37,7 +35,9 @@
       if (status) status.textContent = 'Email address copied.';
     } catch {
       if (status) status.textContent = `Email address: ${email}`;
+      return;
     }
+    window.portfolioAnalytics?.sendEvent('contact_intent', { method: 'copy_email', placement: 'contact_page' });
   });
 
   const recommendations = data.recommendations || [];
@@ -96,9 +96,11 @@
     });
   });
   const contentsTargets = [...document.querySelectorAll('.contents-links a')].map((link) => ({ link, section: document.getElementById(link.hash.slice(1)) })).filter(({ section }) => section);
+  const isCaseStudy = document.body.classList.contains('case-study');
   const updateContentsPosition = () => {
     const headerHeight = document.querySelector('.site-header')?.getBoundingClientRect().height || 100;
-    const current = contentsTargets.filter(({ section }) => section.getBoundingClientRect().top <= headerHeight + 55).at(-1);
+    const readingLine = isCaseStudy ? Math.max(headerHeight + 55, window.innerHeight * 0.3) : headerHeight + 55;
+    const current = contentsTargets.filter(({ section }) => section.getBoundingClientRect().top <= readingLine).at(-1);
     contentsTargets.forEach(({ link }) => {
       if (current?.link === link) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');

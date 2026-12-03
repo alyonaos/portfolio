@@ -52,6 +52,9 @@
   gap: 28px;
   max-width: 900px;
   padding-block: 20px;
+}
+
+.case-study .case-overview-step + .case-overview-step {
   border-top: 1px solid var(--line);
 }
 
@@ -67,6 +70,11 @@
   color: #55555f;
   font-size: 17px;
   line-height: 1.8;
+}
+
+.case-study .case-overview-step p + p,
+.case-study .case-decision-row p + p {
+  margin-top: 10px;
 }
 
 .case-study .case-emphasis {
@@ -312,7 +320,7 @@
   .case-study .qima-onboarding-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; }
 }
 
-/* Qima decisions and learning evidence, within the shared case narrative. */
+/* Qima product visuals and colleague recommendation. */
 body[data-case="personal-finance"] .qima-decision-with-visual {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 240px;
@@ -358,19 +366,14 @@ body[data-case="personal-finance"] .qima-decision-visual figcaption a {
 body[data-case="personal-finance"] .qima-learning-proof {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 32px;
-  max-width: 832px;
+  gap: 24px;
+  max-width: 760px;
   margin: 27px 0 0 68px;
   padding: 0;
   list-style: none;
 }
 
-body[data-case="personal-finance"] .qima-learning-proof > * {
-  min-width: 0;
-}
-
-body[data-case="personal-finance"] .qima-learning-proof > * > strong,
-body[data-case="personal-finance"] .qima-proof-value {
+body[data-case="personal-finance"] .qima-learning-proof strong {
   display: block;
   color: var(--ink);
   font-size: clamp(32px, 3.3vw, 40px);
@@ -379,43 +382,12 @@ body[data-case="personal-finance"] .qima-proof-value {
   letter-spacing: -.05em;
 }
 
-body[data-case="personal-finance"] .qima-learning-proof > * > span:not(.qima-proof-value),
-body[data-case="personal-finance"] .qima-learning-proof p,
-body[data-case="personal-finance"] .qima-proof-label {
+body[data-case="personal-finance"] .qima-learning-proof span {
   display: block;
   margin-top: 9px;
   color: #55555f;
   font-size: 15px;
   line-height: 1.6;
-}
-
-body[data-case="personal-finance"] .qima-payment-outcomes {
-  display: grid;
-  gap: 15px;
-  margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-body[data-case="personal-finance"] .qima-payment-outcomes > * {
-  min-width: 0;
-  padding-left: 16px;
-  border-left: 2px solid #c5b1f1;
-  color: #55555f;
-  font-size: 16px;
-  line-height: 1.75;
-}
-
-body[data-case="personal-finance"] .qima-payment-outcomes strong {
-  display: block;
-  color: var(--ink);
-  font-weight: 550;
-}
-
-body[data-case="personal-finance"] .qima-payment-outcomes p,
-body[data-case="personal-finance"] .qima-payment-outcomes span {
-  display: block;
-  margin-top: 4px;
 }
 
 body[data-case="personal-finance"] .qima-colleague-note {
@@ -460,32 +432,5 @@ body[data-case="personal-finance"] .qima-colleague-note footer {
 }
 
 @media (max-width: 600px) {
-  body[data-case="personal-finance"] .qima-learning-proof {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 20px;
-    margin-top: 23px;
-  }
   body[data-case="personal-finance"] .qima-colleague-note { font-size: 17px; }
 }
-
-@media (max-width: 360px) {
-  body[data-case="personal-finance"] .qima-learning-proof {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 19px;
-  }
-}
-
-/* Keep the supporting confirmation compact; the original opens at full size. */
-body[data-case="personal-finance"] .qima-confirmation-crop {
-  aspect-ratio: 1125 / 1050;
-  overflow: hidden;
-  background: #f8f4f3;
-}
-body[data-case="personal-finance"] .qima-confirmation-crop img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-width: none;
-}
-body[data-case="personal-finance"] .qima-decision-with-visual .case-decision-flow { margin: 0; }
-body[data-case="personal-finance"] .qima-wider-scope { margin-top: 10px; }

@@ -28,7 +28,7 @@
   const PLACEMENTS = new Set(['home_hero', 'about_card', 'contact_page', 'site_header', 'site_footer', 'work_experience', 'recommendations', 'section_menu', 'main_navigation', 'mobile_navigation', 'page_next', 'project_card', 'body']);
   const UTM_VALUES = {
     utm_source: new Set(['cv', 'linkedin', 'outreach', 'email', 'application', 'referral', 'github', 'recruiter']),
-    utm_medium: new Set(['referral', 'email', 'organic_social', 'social', 'document', 'pdf', 'dm']),
+    utm_medium: new Set(['referral', 'email', 'organic_social', 'social', 'document', 'pdf', 'dm', 'messaging']),
     utm_campaign: new Set(['job_search', 'portfolio', 'fintech_pm', 'job_search_2026', 'job_search_2026_q4']),
     utm_content: new Set(['profile', 'featured', 'dm', 'home', 'ig_invest', 'qima', 'cv_link', 'email_link', 'application_link', 'ig_case', 'qima_case'])
   };
